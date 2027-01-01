@@ -1,0 +1,4 @@
+numpy>=1.26
+pandas>=2.0
+ta==0.11.0          # 技术指标（MIT，https://github.com/bukosabino/ta）：RSI(14) 用它的 Wilder 平滑实现
+# 其余全部使用 Python 标准库（urllib / http.server / argparse）

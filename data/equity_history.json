@@ -1,0 +1,38 @@
+[
+ {
+  "date": "2026-12-31",
+  "equity": 1059845.7,
+  "cash": 20997.34,
+  "gross": 1039116.6,
+  "leverage": 0.98,
+  "positions": 4,
+  "pnl": 0.0,
+  "pnl_pct": 0.0,
+  "source": "manual",
+  "ts": "2027-01-01 18:10:14"
+ },
+ {
+  "date": "2027-01-01",
+  "equity": 1060737.14,
+  "cash": 22228.15,
+  "gross": 1038777.24,
+  "leverage": 0.979,
+  "positions": 3,
+  "pnl": 891.44,
+  "pnl_pct": 0.084,
+  "source": "day",
+  "ts": "2027-01-01 16:57:44"
+ },
+ {
+  "date": "2027-01-04",
+  "equity": 1059850.79,
+  "cash": 29972.43,
+  "gross": 1030146.6,
+  "leverage": 0.972,
+  "positions": 3,
+  "pnl": -886.35,
+  "pnl_pct": -0.084,
+  "source": "autopilot",
+  "ts": "2027-01-01 16:57:50"
+ }
+]

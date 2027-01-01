@@ -1,0 +1,49 @@
+@echo off
+chcp 936 >nul
+cd /d "%~dp0"
+
+echo ============================================
+echo   QuantLab 本地量化交易台
+echo ============================================
+echo.
+
+set "PY="
+py -3 -c "import sys" >nul 2>&1
+if not errorlevel 1 set "PY=py -3"
+if defined PY goto :havepy
+
+python -c "import sys" >nul 2>&1
+if not errorlevel 1 set "PY=python"
+if defined PY goto :havepy
+
+if exist "D:\DSH-NEXT-HOME\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\python.exe" set "PY=D:\DSH-NEXT-HOME\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\python.exe"
+if defined PY goto :havepy
+
+echo [错误] 没找到可用的 Python。
+echo 你系统里的 python 可能是微软商店的占位程序，双击只会打开商店。
+echo 装一个 Python 3.10+ 并勾选 Add to PATH，或者把本文件的 PY 改成你的路径。
+echo.
+pause
+exit /b 1
+
+:havepy
+echo 使用解释器: %PY%
+echo.
+
+netstat -an | find "8787" >nul
+if not errorlevel 1 goto :openonly
+
+echo 启动服务: http://127.0.0.1:8787
+echo 关掉这个窗口 = 停止服务。
+echo.
+start "" http://127.0.0.1:8787
+%PY% -m quantlab serve --port 8787
+echo.
+echo 服务已退出。
+timeout /t 12 >nul
+exit /b 0
+
+:openonly
+echo 服务已经在运行，直接打开浏览器。
+start "" http://127.0.0.1:8787
+exit /b 0

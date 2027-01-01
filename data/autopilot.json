@@ -1,0 +1,528 @@
+{
+ "enabled": false,
+ "source": "picker",
+ "top": 3,
+ "leverage": 1.0,
+ "weights": null,
+ "markets": null,
+ "min_order": 1000.0,
+ "runs": [
+  {
+   "ts": "2027-01-01 15:29:42",
+   "date": "2026-12-31",
+   "trigger": "manual",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [
+    {
+     "symbol": "01398.HK",
+     "side": "BUY",
+     "qty": 43000,
+     "price": 8.17,
+     "notional": 351310.0
+    },
+    {
+     "symbol": "002415.SZ",
+     "side": "BUY",
+     "qty": 9300,
+     "price": 37.77,
+     "notional": 351261.0
+    },
+    {
+     "symbol": "601766.SH",
+     "side": "BUY",
+     "qty": 50200,
+     "price": 7.03,
+     "notional": 352906.0
+    }
+   ],
+   "buy_notional": 1055477.0,
+   "sell_notional": 0,
+   "filled": 0,
+   "errors": [
+    "LEVERAGE: 总杠杆 1.81 > 1.8",
+    "LEVERAGE: 总杠杆 1.83 > 1.8",
+    "LEVERAGE: 总杠杆 1.83 > 1.8"
+   ],
+   "equity_after": 1058262.08,
+   "positions_after": 3,
+   "fill_details": [],
+   "secs": 5.39
+  },
+  {
+   "ts": "2027-01-01 15:30:46",
+   "date": "2026-12-31",
+   "trigger": "manual",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [
+    {
+     "symbol": "600519.SH",
+     "side": "SELL",
+     "qty": 800.0,
+     "price": 1568.0,
+     "notional": 1254400.0,
+     "close": true
+    },
+    {
+     "symbol": "000001.SZ",
+     "side": "BUY",
+     "qty": 20000.0,
+     "price": 12.14,
+     "notional": 242800.0,
+     "close": true
+    },
+    {
+     "symbol": "01810.HK",
+     "side": "SELL",
+     "qty": 4000.0,
+     "price": 24.52,
+     "notional": 98080.0,
+     "close": true
+    },
+    {
+     "symbol": "01398.HK",
+     "side": "BUY",
+     "qty": 43000,
+     "price": 8.17,
+     "notional": 351310.0,
+     "close": false
+    },
+    {
+     "symbol": "002415.SZ",
+     "side": "BUY",
+     "qty": 9300,
+     "price": 37.77,
+     "notional": 351261.0,
+     "close": false
+    },
+    {
+     "symbol": "601766.SH",
+     "side": "BUY",
+     "qty": 50200,
+     "price": 7.03,
+     "notional": 352906.0,
+     "close": false
+    }
+   ],
+   "buy_notional": 1298277.0,
+   "sell_notional": 1352480.0,
+   "closed": 3,
+   "filled": 3,
+   "errors": [
+    "T_PLUS_1: 600519.SH 可卖 0.0 < 800.0",
+    "LEVERAGE: 总杠杆 1.82 > 1.8",
+    "LEVERAGE: 总杠杆 1.83 > 1.8"
+   ],
+   "equity_after": 1057628.37,
+   "positions_after": 2,
+   "fill_details": [
+    {
+     "symbol": "000001.SZ",
+     "side": "BUY",
+     "qty": 20000.0,
+     "price": 12.14
+    },
+    {
+     "symbol": "01810.HK",
+     "side": "SELL",
+     "qty": 4000.0,
+     "price": 24.52
+    },
+    {
+     "symbol": "01398.HK",
+     "side": "BUY",
+     "qty": 43000.0,
+     "price": 8.17
+    }
+   ],
+   "secs": 9.06
+  },
+  {
+   "ts": "2027-01-01 15:32:25",
+   "date": "2026-12-31",
+   "trigger": "manual",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [
+    {
+     "symbol": "600519.SH",
+     "side": "SELL",
+     "qty": 800.0,
+     "price": 1558.49,
+     "notional": 1246792.32,
+     "close": true
+    },
+    {
+     "symbol": "002415.SZ",
+     "side": "BUY",
+     "qty": 9300,
+     "price": 37.789,
+     "notional": 351437.7,
+     "close": false
+    },
+    {
+     "symbol": "601766.SH",
+     "side": "BUY",
+     "qty": 50100,
+     "price": 7.044,
+     "notional": 352894.38,
+     "close": false
+    }
+   ],
+   "buy_notional": 704332.08,
+   "sell_notional": 1246792.32,
+   "closed": 1,
+   "filled": 0,
+   "errors": [
+    "T_PLUS_1: 600519.SH 可卖 0.0 < 800.0",
+    "LEVERAGE: 总杠杆 1.82 > 1.8",
+    "LEVERAGE: 总杠杆 1.83 > 1.8"
+   ],
+   "equity_after": 1057628.37,
+   "positions_after": 2,
+   "fill_details": [],
+   "secs": 3.08
+  },
+  {
+   "ts": "2027-01-01 15:36:53",
+   "date": "2027-01-01",
+   "trigger": "day",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [
+    {
+     "symbol": "600519.SH",
+     "side": "SELL",
+     "qty": 800.0,
+     "price": 1565.18,
+     "notional": 1252143.84,
+     "close": true
+    },
+    {
+     "symbol": "002415.SZ",
+     "side": "BUY",
+     "qty": 9700,
+     "price": 36.28,
+     "notional": 351916.0,
+     "close": false
+    },
+    {
+     "symbol": "601766.SH",
+     "side": "BUY",
+     "qty": 50200,
+     "price": 7.025,
+     "notional": 352649.98,
+     "close": false
+    }
+   ],
+   "buy_notional": 704565.98,
+   "sell_notional": 1252143.84,
+   "closed": 1,
+   "filled": 0,
+   "errors": [
+    "T_PLUS_1: 600519.SH 可卖 0.0 < 800.0",
+    "LEVERAGE: 总杠杆 1.81 > 1.8",
+    "LEVERAGE: 总杠杆 1.83 > 1.8"
+   ],
+   "equity_after": 1057494.25,
+   "positions_after": 2,
+   "fill_details": [],
+   "secs": 5.0
+  },
+  {
+   "ts": "2027-01-01 16:57:07",
+   "date": "2027-01-01",
+   "trigger": "day",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [
+    {
+     "symbol": "600519.SH",
+     "side": "SELL",
+     "qty": 800.0,
+     "price": 1571.812,
+     "notional": 1257449.6,
+     "close": true
+    },
+    {
+     "symbol": "01398.HK",
+     "side": "BUY",
+     "qty": 1000,
+     "price": 8.069,
+     "notional": 8068.6,
+     "close": false
+    },
+    {
+     "symbol": "002415.SZ",
+     "side": "BUY",
+     "qty": 9300,
+     "price": 38.098,
+     "notional": 354308.61,
+     "close": false
+    },
+    {
+     "symbol": "601766.SH",
+     "side": "BUY",
+     "qty": 50600,
+     "price": 6.964,
+     "notional": 352363.22,
+     "close": false
+    }
+   ],
+   "buy_notional": 714740.43,
+   "sell_notional": 1257449.6,
+   "closed": 1,
+   "filled": 4,
+   "errors": [],
+   "equity_after": 1059659.18,
+   "positions_after": 3,
+   "fill_details": [
+    {
+     "symbol": "600519.SH",
+     "side": "SELL",
+     "qty": 800.0,
+     "price": 1571.812
+    },
+    {
+     "symbol": "01398.HK",
+     "side": "BUY",
+     "qty": 1000.0,
+     "price": 8.0686
+    },
+    {
+     "symbol": "002415.SZ",
+     "side": "BUY",
+     "qty": 9300.0,
+     "price": 38.0977
+    },
+    {
+     "symbol": "601766.SH",
+     "side": "BUY",
+     "qty": 50600.0,
+     "price": 6.9637
+    }
+   ],
+   "secs": 11.84
+  },
+  {
+   "ts": "2027-01-01 16:57:42",
+   "date": "2027-01-01",
+   "trigger": "manual",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [],
+   "buy_notional": 0,
+   "sell_notional": 0,
+   "closed": 0,
+   "filled": 0,
+   "errors": [],
+   "equity_after": 1059659.18,
+   "positions_after": 3,
+   "fill_details": [],
+   "secs": 5.53
+  },
+  {
+   "ts": "2027-01-01 16:57:50",
+   "date": "2027-01-04",
+   "trigger": "day",
+   "top": 3,
+   "leverage": 1.0,
+   "weights": null,
+   "markets": null,
+   "picks": [
+    {
+     "symbol": "01398.HK",
+     "name": "工商银行",
+     "score": 77.19
+    },
+    {
+     "symbol": "002415.SZ",
+     "name": "海康威视",
+     "score": 76.7
+    },
+    {
+     "symbol": "601766.SH",
+     "name": "中国中车",
+     "score": 76.23
+    }
+   ],
+   "orders": [
+    {
+     "symbol": "002415.SZ",
+     "side": "SELL",
+     "qty": 200,
+     "price": 38.766,
+     "notional": 7753.24,
+     "close": false
+    }
+   ],
+   "buy_notional": 0,
+   "sell_notional": 7753.24,
+   "closed": 0,
+   "filled": 1,
+   "errors": [],
+   "equity_after": 1059850.79,
+   "positions_after": 3,
+   "fill_details": [
+    {
+     "symbol": "002415.SZ",
+     "side": "SELL",
+     "qty": 200.0,
+     "price": 38.7662
+    }
+   ],
+   "secs": 6.06
+  }
+ ],
+ "last": {
+  "ts": "2027-01-01 16:57:50",
+  "date": "2027-01-04",
+  "trigger": "day",
+  "top": 3,
+  "leverage": 1.0,
+  "filled": 1,
+  "orders": [
+   {
+    "symbol": "002415.SZ",
+    "side": "SELL",
+    "qty": 200,
+    "price": 38.766,
+    "notional": 7753.24,
+    "close": false
+   }
+  ],
+  "equity_after": 1059850.79,
+  "picks": [
+   {
+    "symbol": "01398.HK",
+    "name": "工商银行",
+    "score": 77.19
+   },
+   {
+    "symbol": "002415.SZ",
+    "name": "海康威视",
+    "score": 76.7
+   },
+   {
+    "symbol": "601766.SH",
+    "name": "中国中车",
+    "score": 76.23
+   }
+  ]
+ }
+}

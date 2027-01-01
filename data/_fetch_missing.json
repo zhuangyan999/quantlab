@@ -1,0 +1,82 @@
+{
+ "AMAT.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: RuntimeError)"
+ },
+ "TSM.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "ARM.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "COIN.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "VRTX.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "GILD.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "COP.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "SLB.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "DE.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "HON.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "GE.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "RTX.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "LMT.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "UPS.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "UNP.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "MAR.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "T.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "VZ.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "CMCSA.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ },
+ "TMUS.US": {
+  "rows": 940,
+  "source": "synthetic (nasdaq: RuntimeError; eastmoney: RuntimeError; tencent: too few rows)"
+ }
+}
