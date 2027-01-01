@@ -1,5 +1,7 @@
 # QuantLab
 
+<img src="docs/avatar.jpg" width="120" alt="avatar" align="right" />
+
 A local-first quantitative trading sandbox for A-shares, Hong Kong and US equities: realistic simulation, backtesting, a high-frequency research harness, and an optional AI assistant.
 
 > Author: **KE** · License: **MIT**

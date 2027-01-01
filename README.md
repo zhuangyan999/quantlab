@@ -258,7 +258,8 @@ python -m quantlab ai-test        # 连通性 + JSON 能力自检
 
 - `quantlab/market/factors.py`：12 个横截面因子 —— 20/60/120 日动量、20 日年化波动（低波动得高分）、量比（5 日均量 ÷ 20 日均量）、MA20 偏离、均线多头排列、RSI(14)（离 55 越近越好）、60 日最大回撤（小者优）、距 120 日新高、20 日均额（流动性）、连涨天数。
 - 每个因子先做全池百分位打分（0–100），再按权重加权平均得到综合分并排名；权重可逐个调（0 = 不看）。`POST /api/factors/scan`（参数 `weights` / `markets` / `top`），`GET /api/factors` 给出因子元数据；结果按权重组合缓存 120 秒。
-- 页面：「选股」tab 左侧 12 个因子权重输入 + 市场（全部/A股/港股/美股）+ 取前 N 名 → 排名表（综合分 + 各因子百分位分，≥70 绿 / ≤30 红）；「前 10 名加进自选」「用前 10 名跑回测」（自动勾选标的并切到回测页开跑）。
+- 页面：「选股」tab 左侧 12 个因子权重输入 + 市场（全部/A股/港股/美股）+ 取前 N 名 → 排名表（综合分 + 各因子百分位分，≥70 绿 / ≤30 红）；「前 N 名加进自选」「用前 10 名跑回测」（自动勾选标的并切到回测页开跑）。
+- 「前 N 名加进自选」旁有分组下拉（不分组 / 已有分组 / ＋新建分组…）：加入自选的同时把这几只归到该分组（写进 `quantlab.watch.notes`，行情页「全部组」筛选立刻可用），N 取「取前 N 名」输入框（上限 30）；实测把前 3 名归到新分组「测试分组」，下拉立即多出该组（`quant-pick-group.mjs`，pageerror 0）。
 
 ### 4.6 回测交易成本可调（佣金 / 印花税 / 滑点）
 
@@ -273,6 +274,61 @@ python -m quantlab ai-test        # 连通性 + JSON 能力自检
 - 接口：`GET /api/alerts`（规则 + 最近 100 条事件 + 未读数）、`POST /api/alerts/add|delete|toggle|check|read|clear`。
 - 页面：「预警」tab 左侧新建规则（标的 / 条件 / 阈值 / 备注），右侧规则表（现价、当日涨跌、最近触发、启停、删除，表头带「立即检查 / 全部标为已读 / 清空历史」），下方预警历史（未读高亮）；顶部导航「预警」带未读红点。
 - 触发历史每条事件右侧有「买 10%」按钮：按「总资产 × 10%」算整手股数 `POST /api/trade` 买入当前模拟账户（10% 买不起一手时退化为全权益能买的手数，仍买不起则提示「1 手约 X 元」不下单）；实测平安银行 12.14 → 买入 800 股（约 9,712 元），茅台一手 15.68 万 → 正确提示买不起（`quant-alert-buy.mjs`，pageerror 0）。
+
+### 4.46 复盘页权益曲线叠加多账户 · 日报正文一键复制 Markdown
+
+- **复盘页多账户曲线**：`rvInit()` 额外取 `/api/accounts`；当有 ≥2 个账户带权益序列时，`#rv-curve` 改为画「各账户累计收益率 %」多条线（按日期并集对齐，图例写进 `#rv-sub`「曲线 = 各账户累计收益率 %（主账户 / 激进实验）」），只有一个账户时保持原来的绝对权益曲线。
+- **日报复制 Markdown**（「日报」页 `#rp-copy`）：把当前报告正文（`rpRaw`）写进剪贴板，toast「已复制当前报告的 Markdown（889 字符）」；`navigator.clipboard` 不可用时退回 `textarea + execCommand('copy')`。
+- 实测：`quant-review-accts.mjs` → 主账户 3 点 / 激进实验 2 点 → 曲线 2 条 path、副标题带图例，pageerror 0；`quant-report-copy.mjs` → 复制 889 字符（`# QuantLab 每日盘后报告 · 2027-01-01 …`），pageerror 0。
+
+### 4.44 预警历史筛选 + 导出 CSV
+
+- 「预警」页「预警历史」标题行右侧新增筛选：关键词框（匹配 名称 / 代码 / 条件 / 说明 / 备注，忽略大小写）+「只看未读」勾选 + 「导出 CSV」按钮；筛选不重新拉接口（`AL_STATE` 记忆最近一次结果，`alRefilter()` 就地重绘），没有命中时显示「没有符合筛选条件的事件（共 N 条）」。
+- 导出把**当前筛选出来**的事件写成带 BOM 的 CSV（时间 / 标的代码 / 名称 / 触发条件 / 说明 / 触发价 / 当日涨跌% / 备注 / 是否已读），含逗号的字段自动加引号。
+- 实测 `quant-alert-filter.mjs`：3 条事件 → 搜「茅台」剩 1 → 只看未读剩 2 → 搜不存在的词显示提示 → 清空恢复 3 条，pageerror 0；`quant-alert-csv.mjs`：下载 `quantlab_alerts_2027-01-01.csv`（169 字节 / 3 行 / BOM / 「白酒,重点」被正确加引号），toast「已导出 2 条预警事件」。
+
+### 4.42 策略实验室「前 3 名存为组合」· 日报「打印 / 存为 PDF」
+
+- **实验室 → 组合**（「策略实验室」页扫描结果右上 `#lab-to-pf`）：把 `labRows` 里成功的、按夏普排序的前 3 组参数原样存入 `pfMembers`（带各自的 `params`），切到「组合」页自动 `pfInit → pfRenderMembers → pfRun`；`pfBody()` 现在会用成员自带的 `params` 覆盖策略默认值（新增 `Object.assign(params, m.params)`）。实测 `quant-lab-pf.mjs`：3 个成员各 14 个参数 → 组合回测「完成 · 2024-01-02 → 2026-12-31 · 750 个交易日 · 10.93s」并存入回测历史，`pageerror` 0。
+- **日报打印 / 存为 PDF**（「日报」页 `#rp-print`）：`reports.to_html()` 补 `@page{size:A4;margin:10mm}` 与 `@media print`（`print-color-adjust:exact`、`li,tr{break-inside:avoid}`）；按钮取 `POST /api/reports/export` 的 HTML → 新窗口写入 → 自动 `print()`。实测 `quant-report-print.mjs`（桩 `window.open`）：1,901 字节、含打印 CSS 与 `<h2>`、`print()` 被调用，`pageerror` 0。
+
+### 4.40 日报新增「八、止盈止损线」段
+
+- `reports.build()` 第八段：列出已设规则条数 / 命中条数，以及每只设了线的持仓「名称(代码) 浮动 +0.95% · 止盈 1% / 止损 5% · 止盈 / 监控中」，没有规则时写「当前持仓没有设止盈止损线」；`sections` 多一个「止盈止损」。
+- 实测：`POST /api/reports/generate` → `report_2027-01-01.md`，sections = 账户 / 预警 / 数据 / 风险 / 止盈止损，正文含「## 八、止盈止损线」「已设规则 0 条 · 命中 0 条」「当前持仓没有设止盈止损线」；`tests/test_reports.py` 加 `TestStopSection`。
+
+### 4.39 止盈止损命中 → 自动写入预警事件历史
+
+- `stop_rules.check(app, cooldown=1800)`：按现价评估所有有规则的持仓，命中（且同标的同方向 30 分钟内没提醒过）就调 `alerts.add_event()` 往 `data/alerts.json` 的事件历史里补一条（`kind=stop_tp|stop_sl`，`kind_label=止盈触发|止损触发`，正文「浮动盈亏 +0.95%（止盈线 1% / 止损线 5%）」），并把冷却时间戳记回规则里（`last_tp_ts / last_sl_ts`，`set_rule` 改值时保留这些字段）。
+- 触发时机：后台预警线程（每 60 秒）在跑完规则检查后顺带 `stop_rules.check(APP)`；另有 `POST /api/stop_rules/check` 与体检面板里「立即检查」按钮手动触发，toast 报「命中 N 条，新写入预警事件 M 条」。
+- 实测（`quant-stop-alert.mjs`，headless，`pageerror` 0）：中国中车止盈设 0.5% → 面板「⚠ 触发止盈：0.9%」→ 点「立即检查」→ toast「检查完成 · 命中 1 条，新写入预警事件 1 条」→ 切到「预警」页看到「中国中车 601766.SH 止盈触发 · 浮动盈亏 +0.95% · 止盈止损线 未读」；测后已清规则与测试事件。`tests/test_stop_rules.py` 加 3 项（写入事件 / 冷却 / 无规则），共 12 项。
+
+### 4.38 持仓止盈止损线（「模拟交易」页 · 持仓风险体检面板）
+
+- `quantlab/account/stop_rules.py`：`data/stop_rules.json` 存每只持仓的止盈 / 止损百分比（正小数，`None` = 不设），`set_rule / remove / state / evaluate`；`evaluate()` 按 `(现价/成本 - 1) × 方向` 算浮动盈亏%（空头反向），命中返回 `hit: 止盈|止损`（含 1e-9 容差，避免 90/100 这类浮点比较翻车）。
+- 接口：`GET /api/stop_rules`（规则 + 命中列表）、`POST /api/stop_rules/set {symbol, tp, sl}`、`POST /api/stop_rules/delete`。
+- 页面：持仓风险体检面板底部新增「止盈止损线」表格（标的 / 止盈 % / 止损 % / 状态 / 保存），状态列显示「未设置 / 监控中 / ⚠ 触发止盈：+0.9%」，保存后自动刷新。
+- 实测（`D:\Capy\work\shots\quant-stop-rules.mjs`，headless，`pageerror` 0）：3 只持仓 → 中国中车「监控中」、其余「未设置」→ 把中国中车止盈改成 0.5% 保存 → 状态变「⚠ 触发止盈：0.9%」，toast「已保存 601766.SH 的止盈止损线（止盈 1% / 止损 5%）」；测试后已删除规则。`tests/test_stop_rules.py` 9 项。
+
+### 4.37 日报归档可删除（「日报」页）
+
+- `reports.remove(name)`（只认 `reports/` 下的 `report_*.md`，拒绝路径分隔符与不存在的名字）+ `POST /api/reports/delete {name}`；归档列表每条右侧新增「删除」按钮，带确认弹窗，删完 toast「已删除归档：X」并刷新列表。
+- 实测（`quant-report-delete.mjs`，headless，`pageerror` 0）：2 份归档 → 删掉临时那份 `report_2099-01-01.md` → 列表剩 1 条，磁盘上文件已消失；`tests/test_reports.py` 加 `TestReportArchive` 2 项。
+
+### 4.36 高频成交导出 CSV · 导出中心新增「多账户对比」数据集
+
+- **高频成交导出**（「高频交易」页成交面板右上「导出成交 CSV」）：`renderHFT()` 把最近一次结果暂存 `window.HFT_LAST`，按钮把 `fills` 拼成带 BOM 的 CSV（时间 / 方向 / 是否挂单 / 数量 / 价格 / 成交额 / 库存），文件名 `quantlab_hft_fills_<日期>.csv`。实测 `quant-hft-csv.mjs`：000001.SZ 本地撮合 800 笔 → 801 行 CSV（40,464 字节、BOM、表头中文）→ toast「已导出 800 笔高频成交」，pageerror 0。
+- **导出中心第 8 个数据集「多账户对比」**：`exporter.datasets()` 加 `accounts`（账户 / ID / 初始资金 / 当前权益 / 累计收益 / 持仓数 / 现金 / 杠杆 / 成交笔数 / 正在使用 / 创建时间），`GET /api/export/accounts.csv|.json` 与 zip 打包自动带上；同时 `runs` 数据集只取 `YYYYMMDD…` 命名的结果文件（不再把 `paper_account.json` 当回测）。实测：`/api/export/list` 8 个数据集，`accounts.csv` 首行「主账户,main,1000000,1059836.13,0.0598,3,29957.77,0.972,18,是,2026-11-06」。
+
+### 4.34 回测报告「打印 / 存为 PDF」+ 日报正文关键词搜索
+
+- **打印 / 存为 PDF**（「策略回测」页，`#b-print`）：`POST /api/backtest/report` 取单文件报告 → `window.open('', '_blank')` 写入 → 自动 `print()`，在浏览器打印对话框里选「另存为 PDF」；`report_export.py` 三个模板都加了 `@page{size:A4;margin:10mm}` 与 `@media print{print-color-adjust:exact; .card,tr,table{break-inside:avoid}}`，导出的 PDF 不跨页撕卡片。实测 `quant-bt-print.mjs`（headless 桩 `window.open`）：74,499 字节、含 `@media print` 与 SVG、`print()` 被调用，pageerror 0。
+- **日报正文搜索**（「日报」页，`#rp-q`）：输入关键词即时过滤正文只留命中行并高亮 `<mark>`，右侧显示「命中 N 行 / 没有命中」；清空恢复全文。实测 `quant-report-search.mjs`：全文 831 字 → 搜「风险」命中 1 行（六、持仓风险）→ 搜不存在的词显示「没有命中」→ 清空恢复 831 字，pageerror 0，截图 `quant-report-search.png`。
+
+### 4.33 日报归档按周筛选（「日报」页）
+
+- 归档列表上方新增周筛选 chips：`isoWeek()` 按 ISO 周（周一为界）给每份 `report_<日期>.md` 归周，chips = 「全部 (N) / 2026-W53 (3) / 2026-W51 (1)」（只有一周时自动隐藏），点一周只列该周的报告，标题右侧显示「3 / 4 份归档 · 2026-W53」；该周没有归档时给出文案。
+- 实测（`D:\Capy\work\shots\quant-report-weeks.mjs`，headless，`pageerror` 0）：注入 4 份假归档（2027-01-01 / 2026-12-31 / 2026-12-28 / 2026-12-20）→ chips「全部 (4) / 2026-W53 (3) / 2026-W51 (1)」→ 点 2026-W53 → 3 行；截图 `quant-report-weeks.png`。
 
 ### 4.32 回测报告目录（「策略回测」页底部）
 
