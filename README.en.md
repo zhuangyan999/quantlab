@@ -3,6 +3,8 @@
 A local-first quantitative trading sandbox for A-shares, Hong Kong and US equities: realistic simulation, backtesting, a high-frequency research harness, and an optional AI assistant.
 
 > Author: **KE** · License: **MIT**
+>
+> Note: the web console UI and most code comments are currently written in Simplified Chinese. An English UI is a welcome contribution.
 
 ## Features
 
